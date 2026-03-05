@@ -14,7 +14,13 @@ This project implements a machine learning-based spam detection system that clas
 Task 2/
 ├── Spam Detection.ipynb          # Main notebook with the complete pipeline
 ├── spamhamdata.csv               # Dataset containing labeled messages
+├── train_model.py                # script to retrain the model
 ├── Spam_Detection.pkl            # Trained model (saved)
+├── app.py                        # Flask web frontend
+├── templates/
+│   └── index.html                # message input form
+├── static/
+│   ├── style.css
 └── README.md                      # This file
 ```
 
@@ -123,6 +129,23 @@ pip install pandas numpy scikit-learn matplotlib joblib
 - **Classification Report**: Includes precision, recall, and F1-score for both classes
 - **Confusion Matrix**: Shows true positives, true negatives, false positives, and false negatives
 - **Overall Accuracy**: Percentage of correctly classified messages
+
+## Future Improvements
+
+## Interactive Web Frontend
+
+A simple Flask app provides a colourful form for classifying messages directly from the browser. Follow these steps:
+
+**Run the web server**:
+   ```powershell
+   python app.py
+   ```
+   Server listens on `http://127.0.0.1:5003`.
+   
+**Open a browser**, paste a message, and hit **Classify**.
+
+The interface uses a pastel gradient and clearly indicates spam vs ham with coloured panels. Adjust or deploy the app as needed.
+
 
 ## Future Improvements
 - Experiment with additional models (SVM, Random Forest, Neural Networks)

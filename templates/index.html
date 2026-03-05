@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spam Detector</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="/static/script.js" defer></script>
+</head>
+<body>
+    <div class="container">
+        <h1>📧 Spam/Ham Classifier</h1>
+        <p>Paste a message below and check if it's spam.</p>
+        {% if result %}
+            <div class="result {{ 'spam' if result=='Spam' else 'ham' }}">
+                Prediction: <strong>{{ result }}</strong><br>
+                Probability: {{ '{:.2f}'.format(probability) }}
+            </div>
+        {% endif %}
+        {% if error %}
+            <div class="error">{{ error }}</div>
+        {% endif %}
+        <form action="/predict" method="post">
+            <textarea name="message" id="message" rows="6" placeholder="Type or paste your message here..." required>{{ message if message }}</textarea>
+            <button type="submit" class="btn">Classify</button>
+            <button type="button" class="btn secondary" onclick="loadExample()">Load Example</button>
+        </form>
+    </div>
+</body>
+</html>
